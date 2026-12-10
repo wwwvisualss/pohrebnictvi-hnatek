@@ -105,15 +105,17 @@
   .head-c p { margin: 24px auto 0; max-width: 54ch; color: var(--muted); font: 400 17px/1.55 var(--sans); }
 
   .flowers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding-inline: var(--gutter); }
-  .flowers figure { margin: 0; border: 1px solid var(--ink); aspect-ratio: 4 / 5; overflow: hidden; background: #b9a9aa; }
-  .flowers img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
-  .flowers figure:hover img { transform: scale(1.03); }
+  .flowers figure { margin: 0; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 12px; background: #b9a9aa; }
+  .flowers img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+  .flowers figure:hover img { transform: scale(1.04); }
 
-  .coffins { list-style: none; margin: 0 var(--gutter); padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); border-left: 1px solid var(--ink); background: var(--white); }
-  .coffins li { border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 22px 22px 18px; display: grid; gap: 10px; }
-  .coffins img { width: 100%; aspect-ratio: 2 / 1; object-fit: contain; transition: transform .8s var(--ease); }
-  .coffins li:hover img { transform: scale(1.03); }
-  .coffins span { font: 400 14px/1 var(--sans); letter-spacing: .08em; }
+  .coffins { list-style: none; margin: 0 var(--gutter); padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px 24px; }
+  .coffins li { display: grid; gap: 12px; }
+  .coffins figure { margin: 0; background: var(--white); border-radius: 12px; overflow: hidden; }
+  .coffins img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; padding: 8%; transition: transform .6s var(--ease); }
+  .coffins li:hover img { transform: scale(1.05); }
+  .coffins b { font: 500 15px/1.2 var(--sans); }
+  .coffins small { display: block; margin-top: 4px; font: 400 14px/1.2 var(--sans); color: var(--muted); }
   .more { text-align: center; margin-top: 32px; }
   .more button { background: none; border: 0; padding: 12px; font: 400 16px/1.4 var(--sans); color: inherit; cursor: pointer; }
 
@@ -167,7 +169,7 @@
     .rows li { grid-template-columns: 1fr; gap: 4px; }
     .flowers { gap: 12px; }
     .coffins { grid-template-columns: repeat(2, 1fr); }
-    .coffins li { padding: 12px; }
+    .coffins { gap: 20px 12px; }
     .coffins:not(.is-all) li:nth-child(n+9) { display: none; }
     .footer__cols { grid-template-columns: 1fr; }
     body { padding-bottom: 60px; }
@@ -273,22 +275,22 @@
       <p>Šestnáct modelů od jednoduchých po zdobené. Vybrat si můžete přímo v kanceláři.</p>
     </div>
     <ul class="coffins" id="coffins">
-      <li><img src="img/rakve/PA-2097.webp" alt="Rakev PA 2097" loading="lazy"><span>PA 2097</span></li>
-      <li><img src="img/rakve/PA-960-ST.webp" alt="Rakev PA 960 ST" loading="lazy"><span>PA 960 ST</span></li>
-      <li><img src="img/rakve/PA-377.webp" alt="Rakev PA 377" loading="lazy"><span>PA 377</span></li>
-      <li><img src="img/rakve/PA-375.webp" alt="Rakev PA 375" loading="lazy"><span>PA 375</span></li>
-      <li><img src="img/rakve/PA-374.webp" alt="Rakev PA 374" loading="lazy"><span>PA 374</span></li>
-      <li><img src="img/rakve/PA-367.webp" alt="Rakev PA 367" loading="lazy"><span>PA 367</span></li>
-      <li><img src="img/rakve/PA-365.webp" alt="Rakev PA 365" loading="lazy"><span>PA 365</span></li>
-      <li><img src="img/rakve/PA-364.webp" alt="Rakev PA 364" loading="lazy"><span>PA 364</span></li>
-      <li><img src="img/rakve/PA-311.webp" alt="Rakev PA 311" loading="lazy"><span>PA 311</span></li>
-      <li><img src="img/rakve/PA-170-LG.webp" alt="Rakev PA 170 LG" loading="lazy"><span>PA 170 LG</span></li>
-      <li><img src="img/rakve/PA-160-LG.webp" alt="Rakev PA 160 LG" loading="lazy"><span>PA 160 LG</span></li>
-      <li><img src="img/rakve/PA-140-LG.webp" alt="Rakev PA 140 LG" loading="lazy"><span>PA 140 LG</span></li>
-      <li><img src="img/rakve/PA-109.webp" alt="Rakev PA 109" loading="lazy"><span>PA 109</span></li>
-      <li><img src="img/rakve/K-370.webp" alt="Rakev K 370" loading="lazy"><span>K 370</span></li>
-      <li><img src="img/rakve/E-691.webp" alt="Rakev E 691" loading="lazy"><span>E 691</span></li>
-      <li><img src="img/rakve/E-601.webp" alt="Rakev E 601" loading="lazy"><span>E 601</span></li>
+      <li><figure><img src="img/rakve/PA-2097.webp" alt="Rakev PA 2097" loading="lazy"></figure><div><b>PA 2097</b><small>Moser Legno</small></div></li>
+      <li><figure><img src="img/rakve/PA-960-ST.webp" alt="Rakev PA 960 ST" loading="lazy"></figure><div><b>PA 960 ST</b><small>Moser Legno</small></div></li>
+      <li><figure><img src="img/rakve/PA-377.webp" alt="Rakev PA 377" loading="lazy"></figure><div><b>PA 377</b><small>Moser Legno</small></div></li>
+      <li><figure><img src="img/rakve/PA-375.webp" alt="Rakev PA 375" loading="lazy"></figure><div><b>PA 375</b><small>Moser Legno</small></div></li>
+      <li><figure><img src="img/rakve/PA-374.webp" alt="Rakev PA 374" loading="lazy"></figure><div><b>PA 374</b><small>Moser Legno</small></div></li>
+      <li><figure><img src="img/rakve/PA-367.webp" alt="Rakev PA 367" loading="lazy"></figure><div><b>PA 367</b><small>Moser Legno</small></div></li>
+      <li><figure><img src="img/rakve/PA-365.webp" alt="Rakev PA 365" loading="lazy"></figure><div><b>PA 365</b><small>Moser Legno</small></div></li>
+      <li><figure><img src="img/rakve/PA-364.webp" alt="Rakev PA 364" loading="lazy"></figure><div><b>PA 364</b><small>Moser Legno</small></div></li>
+      <li><figure><img src="img/rakve/PA-311.webp" alt="Rakev PA 311" loading="lazy"></figure><div><b>PA 311</b><small>Moser Legno</small></div></li>
+      <li><figure><img src="img/rakve/PA-170-LG.webp" alt="Rakev PA 170 LG" loading="lazy"></figure><div><b>PA 170 LG</b><small>Moser Legno</small></div></li>
+      <li><figure><img src="img/rakve/PA-160-LG.webp" alt="Rakev PA 160 LG" loading="lazy"></figure><div><b>PA 160 LG</b><small>Moser Legno</small></div></li>
+      <li><figure><img src="img/rakve/PA-140-LG.webp" alt="Rakev PA 140 LG" loading="lazy"></figure><div><b>PA 140 LG</b><small>Moser Legno</small></div></li>
+      <li><figure><img src="img/rakve/PA-109.webp" alt="Rakev PA 109" loading="lazy"></figure><div><b>PA 109</b><small>Moser Legno</small></div></li>
+      <li><figure><img src="img/rakve/K-370.webp" alt="Rakev K 370" loading="lazy"></figure><div><b>K 370</b><small>Moser Legno</small></div></li>
+      <li><figure><img src="img/rakve/E-691.webp" alt="Rakev E 691" loading="lazy"></figure><div><b>E 691</b><small>Moser Legno</small></div></li>
+      <li><figure><img src="img/rakve/E-601.webp" alt="Rakev E 601" loading="lazy"></figure><div><b>E 601</b><small>Moser Legno</small></div></li>
     </ul>
     <p class="more"><button class="link" type="button" id="showAll">Ukázat všech 16 rakví</button></p>
   </section>
