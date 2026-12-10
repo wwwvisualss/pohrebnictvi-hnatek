@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pohřebnictví Hnátek · Pohřební služba ve Vyškově</title>
+<meta name="description" content="Pohřební služba ve Vyškově. Převoz zesnulých nonstop na čísle 720 283 499, pohřby v obřadní síni i v kostele, kremace, smuteční vazby a rakve.">
+<meta property="og:title" content="Pohřebnictví Hnátek · Pohřební služba ve Vyškově">
+<meta property="og:description" content="Převoz zesnulých nonstop, pohřby, kremace, smuteční vazby. Dědická 38/22, Vyškov.">
+<meta property="og:image" content="img/10969.webp">
+<meta name="theme-color" content="#e0ded8">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  /* Styl podle Ashton Bespoke (styles.refero.design): pergamen, inkoust, jediná vínová nota. */
+  :root {
+    --wine: #38141b;
+    --ink: #262626;
+    --parchment: #e0ded8;
+    --white: #ffffff;
+    --muted: #57534e;
+    --serif: "Work Sans", Helvetica, Arial, sans-serif;
+    --sans: "Work Sans", Helvetica, Arial, sans-serif;
+    --body: "Work Sans", Helvetica, Arial, sans-serif;
+    --gutter: clamp(20px, 4vw, 60px);
+    --section: clamp(80px, 10vw, 140px);
+    --ease: cubic-bezier(.22,.61,.36,1);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--parchment); color: var(--ink); font: 16px/1.45 var(--body); -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.15; margin: 0; font-feature-settings: "liga" 1; }
+  h1 { font-size: clamp(36px, 5vw, 60px); font-weight: 300; letter-spacing: .01em; }
+  h2 { font-size: clamp(28px, 3.2vw, 42px); font-weight: 300; letter-spacing: 0; }
+  h3 { font-size: clamp(20px, 1.8vw, 24px); letter-spacing: 0; }
+  p { margin: 0; }
+  .label { font: 500 14px/1.1 var(--sans); letter-spacing: .12em; text-transform: uppercase; }
+  .link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; transition: text-underline-offset .25s var(--ease); }
+  .link:hover { text-underline-offset: 7px; }
+  .skip { position: absolute; left: -999px; top: 8px; background: var(--white); padding: 10px 14px; z-index: 100; }
+  .skip:focus { left: 8px; }
+  :focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
+
+  /* Navigace: průhledná přes úvod, pergamenová po odscrollování */
+  .nav { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px var(--gutter); color: var(--white); transition: background-color .4s var(--ease), color .4s var(--ease), padding .4s var(--ease), border-color .4s; border-bottom: 1px solid transparent; }
+  .nav.is-solid { background: var(--parchment); color: var(--ink); padding-block: 14px; border-bottom-color: rgba(38,38,38,.18); }
+  .brand { font: 500 16px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+  .nav ul { list-style: none; display: flex; gap: clamp(16px, 2vw, 32px); margin: 0 0 0 auto; padding: 0; }
+  .nav ul a { font: 400 15px/1 var(--sans); letter-spacing: .021em; text-decoration: none; padding-block: 6px; background: linear-gradient(currentColor,currentColor) 0 100% / 0 1px no-repeat; transition: background-size .3s var(--ease); }
+  .nav ul a:hover, .nav ul a.is-active { background-size: 100% 1px; }
+  .nav__phone { font: 500 15px/1 var(--sans); letter-spacing: .021em; text-decoration: none; border: 1px solid currentColor; border-radius: 4px; padding: 11px 14px; white-space: nowrap; transition: background-color .25s var(--ease), color .25s var(--ease); }
+  .nav__phone:hover { background: var(--white); color: var(--wine); border-color: var(--white); }
+  .nav.is-solid .nav__phone:hover { background: var(--ink); color: var(--parchment); border-color: var(--ink); }
+  .nav__phone:active { transform: translateY(1px); }
+  .menu-btn { display: none; background: none; border: 0; color: inherit; font: 500 14px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; padding: 14px 0 14px 12px; cursor: pointer; }
+
+  /* Úvod */
+  .hero { position: relative; min-height: 100svh; display: grid; place-items: center; text-align: center; color: var(--white); overflow: hidden; background: #120c0a; }
+  .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; animation: settle 2.6s var(--ease) both; }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,6,5,.78) 0%, rgba(10,6,5,.42) 50%, rgba(10,6,5,.6) 100%); }
+  .hero__inner { position: relative; z-index: 1; padding: 120px var(--gutter) 90px; max-width: 980px; }
+  .hero h1 { animation: rise 1.4s .2s var(--ease) both; }
+  .hero__sub { margin-top: 28px; font: 400 18px/1.5 var(--sans); letter-spacing: .021em; animation: rise 1.4s .45s var(--ease) both; }
+  .hero__sub a { white-space: nowrap; }
+  @keyframes settle { from { transform: scale(1.06); } to { transform: none; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @keyframes fade { from { opacity: 0; } }
+
+  /* Sekce */
+  .section { padding-block: var(--section); }
+  .statement { text-align: center; padding-inline: var(--gutter); }
+  .monogram { font: 300 64px/1 var(--serif); letter-spacing: .08em; margin: 0 auto 40px; }
+  .monogram i { font-style: normal; }
+  .statement h2 { max-width: 32ch; margin-inline: auto; }
+  .statement p { max-width: 50ch; margin: 32px auto 0; font: 400 17px/1.55 var(--sans); color: var(--muted); }
+
+  .split { display: grid; grid-template-columns: 1fr 1fr; }
+  .split__text { padding: var(--section) var(--gutter); display: flex; flex-direction: column; justify-content: center; gap: 24px; }
+  .split--rev .split__text { order: 2; }
+  .split__text p { max-width: 50ch; }
+  .split__media { position: relative; min-height: 600px; border-left: 1px solid var(--ink); overflow: hidden; }
+  .split--rev .split__media { border-left: 0; border-right: 1px solid var(--ink); }
+  .split__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease); }
+  .split__media:hover img { transform: scale(1.025); }
+  .split { border-top: 1px solid var(--ink); }
+  .split--white { background: var(--white); }
+
+  .steps { display: grid; gap: 26px; margin-top: 8px; }
+  .step { border-top: 1px solid var(--ink); padding-top: 20px; display: grid; gap: 10px; }
+  .step p { max-width: 52ch; }
+
+  .rows { list-style: none; margin: 8px 0 0; padding: 0; max-width: 620px; }
+  .rows li { display: grid; grid-template-columns: 15ch 1fr; gap: 24px; padding: 16px 0; border-top: 1px solid rgba(38,38,38,.4); }
+  .rows li:last-child { border-bottom: 1px solid rgba(38,38,38,.4); }
+  .rows b { font: 500 17px/1.3 var(--serif); }
+  .rows span { color: var(--muted); }
+
+  .band { height: clamp(120px, 16vw, 230px); border-block: 1px solid var(--ink); overflow: hidden; background: #120c0a; }
+  .band img { width: 100%; height: 100%; object-fit: cover; }
+
+  .head-c { text-align: center; padding-inline: var(--gutter); margin-bottom: 64px; }
+  .head-c .label { display: block; margin-bottom: 20px; }
+  .head-c p { margin: 24px auto 0; max-width: 54ch; color: var(--muted); font: 400 17px/1.55 var(--sans); }
+
+  .flowers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding-inline: var(--gutter); }
+  .flowers figure { margin: 0; border: 1px solid var(--ink); aspect-ratio: 4 / 5; overflow: hidden; background: #b9a9aa; }
+  .flowers img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+  .flowers figure:hover img { transform: scale(1.03); }
+
+  .coffins { list-style: none; margin: 0 var(--gutter); padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); border-left: 1px solid var(--ink); background: var(--white); }
+  .coffins li { border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 22px 22px 18px; display: grid; gap: 10px; }
+  .coffins img { width: 100%; aspect-ratio: 2 / 1; object-fit: contain; transition: transform .8s var(--ease); }
+  .coffins li:hover img { transform: scale(1.03); }
+  .coffins span { font: 400 14px/1 var(--sans); letter-spacing: .08em; }
+  .more { text-align: center; margin-top: 32px; }
+  .more button { background: none; border: 0; padding: 12px; font: 400 16px/1.4 var(--sans); color: inherit; cursor: pointer; }
+
+  .faq { margin-top: 8px; max-width: 620px; }
+  .faq details { border-top: 1px solid var(--ink); }
+  .faq details:last-child { border-bottom: 1px solid var(--ink); }
+  .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 18px 0; font: 400 19px/1.3 var(--serif); }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; font: 300 22px/1 var(--sans); transition: transform .3s var(--ease); }
+  .faq details[open] summary::after { transform: rotate(45deg); }
+  .faq details p { padding: 0 0 22px; max-width: 54ch; }
+
+  .contact dl { display: grid; grid-template-columns: max-content 1fr; gap: 12px 32px; margin: 0; }
+  .contact dt { font: 500 13px/1.6 var(--sans); letter-spacing: .1em; text-transform: uppercase; }
+  .contact dd { margin: 0; }
+
+  /* Vínová patička: jediná barevná plocha */
+  .footer { background: var(--wine); color: var(--white); padding: var(--section) var(--gutter) 40px; }
+  .footer__close { text-align: center; }
+  .footer__close .label { display: block; margin-bottom: 24px; opacity: .75; }
+  .footer__close h2 { font-size: clamp(30px, 4.2vw, 54px); letter-spacing: 0; }
+  .footer__close h2 a { text-decoration: none; white-space: nowrap; background: linear-gradient(currentColor,currentColor) 0 100% / 100% 1px no-repeat; padding-bottom: 2px; transition: background-size .4s var(--ease); }
+  .footer__close h2 a:hover { background-size: 0 1px; background-position: 100% 100%; }
+  .footer__close p { margin-top: 24px; font: 400 16px/1.5 var(--sans); opacity: .8; }
+  .footer__cols { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px; margin-top: var(--section); padding-top: 40px; border-top: 1px solid rgba(255,255,255,.25); font: 400 15px/1.7 var(--sans); }
+  .footer__cols h3 { font: 500 13px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; opacity: .65; margin-bottom: 14px; }
+  .footer__cols a { text-decoration: none; }
+  .footer__cols a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .footer__legal { margin-top: 48px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font: 400 13px/1.4 var(--sans); opacity: .6; }
+
+  .callbar { display: none; }
+
+  @media (max-width: 1100px) {
+    .nav ul { display: none; }
+    .menu-btn { display: block; }
+    .nav__phone { margin-left: auto; }
+    .nav.is-open { background: var(--parchment); color: var(--ink); }
+    .nav.is-open ul { display: flex; flex-direction: column; position: fixed; inset: 0; z-index: -1; background: var(--parchment); padding: 120px var(--gutter) 40px; gap: 4px; }
+    .nav.is-open ul a { font: 300 34px/1.4 var(--serif); }
+    .flowers { grid-template-columns: repeat(2, 1fr); }
+    .coffins { grid-template-columns: repeat(3, 1fr); }
+    .footer__cols { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 760px) {
+    .nav__phone { display: none; }
+    .menu-btn { margin-left: auto; }
+    .split { grid-template-columns: 1fr; }
+    .split--rev .split__text { order: 0; }
+    .split__text { padding-block: 72px 40px; }
+    .split__media, .split--rev .split__media { min-height: 0; aspect-ratio: 4 / 3; margin: 0 var(--gutter) 72px; border: 1px solid var(--ink); }
+    .rows li { grid-template-columns: 1fr; gap: 4px; }
+    .flowers { gap: 12px; }
+    .coffins { grid-template-columns: repeat(2, 1fr); }
+    .coffins li { padding: 12px; }
+    .coffins:not(.is-all) li:nth-child(n+9) { display: none; }
+    .footer__cols { grid-template-columns: 1fr; }
+    body { padding-bottom: 60px; }
+    .callbar { display: flex; position: fixed; inset: auto 0 0; z-index: 40; height: 60px; align-items: center; justify-content: center; background: var(--wine); color: var(--white); text-decoration: none; font: 500 16px/1 var(--sans); letter-spacing: .04em; border-top: 1px solid rgba(255,255,255,.2); }
+  }
+  @media (min-width: 761px) { .more { display: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#obsah">Přeskočit na obsah</a>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top">Pohřebnictví Hnátek</a>
+  <ul id="menu">
+    <li><a href="#postup">Při úmrtí</a></li>
+    <li><a href="#sluzby">Služby</a></li>
+    <li><a href="#kvetiny">Květiny</a></li>
+    <li><a href="#rakve">Rakve</a></li>
+    <li><a href="#otazky">Otázky</a></li>
+    <li><a href="#kancelar">Kancelář</a></li>
+  </ul>
+  <a class="nav__phone" href="tel:+420720283499">Nonstop 720 283 499</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+
+<main id="obsah">
+  <section class="hero" id="top">
+    <img src="img/10969.webp" alt="Hořící svíčky ve skleněných válcích" fetchpriority="high">
+    <div class="hero__inner">
+      <h1>Pohřební služba ve&nbsp;Vyškově</h1>
+      <p class="hero__sub">Převoz zesnulých ve dne i v noci: <a class="link" href="tel:+420720283499">720 283 499</a></p>
+    </div>
+  </section>
+
+  <section class="section statement" aria-labelledby="uvod-h">
+    <div class="monogram" aria-hidden="true">P<i>H</i></div>
+    <h2 id="uvod-h">Rozloučení připravíme klidně,<br>s&nbsp;úctou a bez spěchu.</h2>
+    <p>Převezeme zesnulého, sjednáme obřad v obřadní síni nebo v kostele, kremaci, parte i smuteční vazby. Vše na jedné schůzce v naší kanceláři v Dědické ulici.</p>
+  </section>
+
+  <section class="split split--white" id="postup" aria-labelledby="postup-h">
+    <div class="split__text">
+      <span class="label">Při úmrtí</span>
+      <h2 id="postup-h">Co dělat, když zemře blízký člověk</h2>
+      <div class="steps">
+        <div class="step">
+          <h3>Úmrtí doma</h3>
+          <p>Nejdřív zavolejte lékaře na 155 nebo 112. Po prohlídce vystaví list o prohlídce zemřelého. Potom zavolejte nám a domluvíme převoz.</p>
+        </div>
+        <div class="step">
+          <h3>V nemocnici nebo v domově</h3>
+          <p>Nemocnice vám obvykle zavolá. List o prohlídce dostanete s osobními věcmi zesnulého. Převoz z nemocnice objednáte u nás.</p>
+        </div>
+        <div class="step">
+          <h3>Za účasti policie</h3>
+          <p>Na vyjádření státního zástupce čekat nemusíte. Zavolejte nám sami, převoz i další kroky zařídíme.</p>
+        </div>
+      </div>
+    </div>
+    <div class="split__media"><img src="img/232912.webp" alt="Černé růže" loading="lazy"></div>
+  </section>
+
+  <section class="split split--rev" id="sluzby" aria-labelledby="sluzby-h">
+    <div class="split__text">
+      <span class="label">Služby</span>
+      <h2 id="sluzby-h">Pohřby a vše, co k nim patří</h2>
+      <p>Vše sjednáme na jedné schůzce v kanceláři. Přijďte, prosím, do 14:00.</p>
+      <ul class="rows">
+        <li><b>Obřadní síň</b><span>S hudbou a civilním řečníkem, potom kremace nebo uložení do hrobu.</span></li>
+        <li><b>Kostel nebo kaple</b><span>S farářem, termín domluvíme spolu s duchovním.</span></li>
+        <li><b>Bez obřadu</b><span>Kremace bez účasti pozůstalých, urnu vydáme v kanceláři.</span></li>
+        <li><b>Převozy</b><span>Z domu, z nemocnice i z domova pro seniory, nonstop.</span></li>
+        <li><b>Hroby, urny, parte</b><span>Uložení do hrobu, výběr urny, tisk smutečních oznámení.</span></li>
+        <li><b>Doklady</b><span>Úmrtní list přes matriku, potvrzení pro zaměstnavatele.</span></li>
+      </ul>
+    </div>
+    <div class="split__media"><img src="img/12112.webp" alt="Rakev zdobená bílými liliemi" loading="lazy"></div>
+  </section>
+
+  <div class="band" aria-hidden="true"><img src="img/svicky.webp" alt="" loading="lazy"></div>
+
+  <section class="section" id="kvetiny" aria-labelledby="kvetiny-h">
+    <div class="head-c">
+      <span class="label">Vazárna</span>
+      <h2 id="kvetiny-h">Smuteční vazby z vlastní vazárny</h2>
+      <p>Věnce, kytice na rakev i umělé vazby na hrob. Objednávky ve všední dny 7:00–15:30 na <a class="link" href="tel:+420731175835">731 175 835</a>.</p>
+    </div>
+    <div class="flowers">
+      <figure><img src="img/kvetiny/rakev-03.webp" alt="Kytice bílých růží na rakev" loading="lazy"></figure>
+      <figure><img src="img/kvetiny/rostle-01.webp" alt="Smuteční kytice ze žlutých květů" loading="lazy"></figure>
+      <figure><img src="img/kvetiny/rostle-06.webp" alt="Smuteční kytice z červených květů" loading="lazy"></figure>
+      <figure><img src="img/kvetiny/umele-01.webp" alt="Umělá vazba na hrob" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="section" id="rakve" aria-labelledby="rakve-h" style="padding-top:0">
+    <div class="head-c">
+      <span class="label">Rakve</span>
+      <h2 id="rakve-h">Dřevěné rakve Moser Legno</h2>
+      <p>Šestnáct modelů od jednoduchých po zdobené. Vybrat si můžete přímo v kanceláři.</p>
+    </div>
+    <ul class="coffins" id="coffins">
+      <li><img src="img/rakve/PA-2097.webp" alt="Rakev PA 2097" loading="lazy"><span>PA 2097</span></li>
+      <li><img src="img/rakve/PA-960-ST.webp" alt="Rakev PA 960 ST" loading="lazy"><span>PA 960 ST</span></li>
+      <li><img src="img/rakve/PA-377.webp" alt="Rakev PA 377" loading="lazy"><span>PA 377</span></li>
+      <li><img src="img/rakve/PA-375.webp" alt="Rakev PA 375" loading="lazy"><span>PA 375</span></li>
+      <li><img src="img/rakve/PA-374.webp" alt="Rakev PA 374" loading="lazy"><span>PA 374</span></li>
+      <li><img src="img/rakve/PA-367.webp" alt="Rakev PA 367" loading="lazy"><span>PA 367</span></li>
+      <li><img src="img/rakve/PA-365.webp" alt="Rakev PA 365" loading="lazy"><span>PA 365</span></li>
+      <li><img src="img/rakve/PA-364.webp" alt="Rakev PA 364" loading="lazy"><span>PA 364</span></li>
+      <li><img src="img/rakve/PA-311.webp" alt="Rakev PA 311" loading="lazy"><span>PA 311</span></li>
+      <li><img src="img/rakve/PA-170-LG.webp" alt="Rakev PA 170 LG" loading="lazy"><span>PA 170 LG</span></li>
+      <li><img src="img/rakve/PA-160-LG.webp" alt="Rakev PA 160 LG" loading="lazy"><span>PA 160 LG</span></li>
+      <li><img src="img/rakve/PA-140-LG.webp" alt="Rakev PA 140 LG" loading="lazy"><span>PA 140 LG</span></li>
+      <li><img src="img/rakve/PA-109.webp" alt="Rakev PA 109" loading="lazy"><span>PA 109</span></li>
+      <li><img src="img/rakve/K-370.webp" alt="Rakev K 370" loading="lazy"><span>K 370</span></li>
+      <li><img src="img/rakve/E-691.webp" alt="Rakev E 691" loading="lazy"><span>E 691</span></li>
+      <li><img src="img/rakve/E-601.webp" alt="Rakev E 601" loading="lazy"><span>E 601</span></li>
+    </ul>
+    <p class="more"><button class="link" type="button" id="showAll">Ukázat všech 16 rakví</button></p>
+  </section>
+
+  <section class="split split--white" id="otazky" aria-labelledby="otazky-h">
+    <div class="split__text">
+      <span class="label">Otázky</span>
+      <h2 id="otazky-h">Na co se pozůstalí ptají</h2>
+      <div class="faq">
+        <details open>
+          <summary>Co si vzít na sjednání pohřbu?</summary>
+          <p>Občanský průkaz zesnulého a svůj. Při úmrtí doma také oblečení pro zesnulého.</p>
+        </details>
+        <details>
+          <summary>Jak dostanu úmrtní list?</summary>
+          <p>Pošle ho doporučeně matrika podle místa úmrtí, do 30 dnů. Vyřídíme ho za vás s OP zesnulého, OP manžela nebo manželky a rodným nebo oddacím listem.</p>
+        </details>
+        <details>
+          <summary>Kdy si mohu vyzvednout urnu?</summary>
+          <p>Do 20 pracovních dnů od obřadu, v kanceláři, s občanským průkazem. Měsíc ji uložíme bez poplatku, po roce do společného hrobu.</p>
+        </details>
+        <details>
+          <summary>Mám nárok na volno z práce?</summary>
+          <p>Ano, s náhradou mzdy: tři dny při úmrtí manžela, druha nebo dítěte, dva dny u jiného člena rodiny. Potvrzení vystavíme.</p>
+        </details>
+      </div>
+    </div>
+    <div class="split__media"><img src="img/68070.webp" alt="Fialové a bílé růže na víku rakve" loading="lazy"></div>
+  </section>
+
+  <section class="split split--rev contact" id="kancelar" aria-labelledby="kancelar-h">
+    <div class="split__text">
+      <span class="label">Kancelář</span>
+      <h2 id="kancelar-h">Dědická ulice, Vyškov</h2>
+      <dl>
+        <dt>Adresa</dt><dd>Dědická ev.&nbsp;č. 38/22<br>682 01 Vyškov</dd>
+        <dt>Hodiny</dt><dd>Po–Pá 7:00–15:30<br>přestávka 12:00–12:30</dd>
+        <dt>Nonstop</dt><dd><a class="link" href="tel:+420720283499">720 283 499</a>, převoz zesnulých</dd>
+        <dt>Kancelář</dt><dd><a class="link" href="tel:+420517352020">517 352 020</a>, <a class="link" href="tel:+420739404909">739 404 909</a></dd>
+        <dt>Vazárna</dt><dd><a class="link" href="tel:+420731175835">731 175 835</a></dd>
+        <dt>E-mail</dt><dd><a class="link" href="mailto:pohrebnictvi@vyskov.cz">pohrebnictvi@vyskov.cz</a></dd>
+      </dl>
+      <p><a class="link" href="https://mapy.com/s/bejobanobu" target="_blank" rel="noopener">Ukázat cestu na mapě</a></p>
+    </div>
+    <div class="split__media"><img src="img/Hnatek-sidlo-2.webp" alt="Budova pohřebnictví v Dědické ulici" loading="lazy"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer__close">
+    <span class="label">Ve dne, v noci, o svátcích</span>
+    <h2>Převoz zesnulých <a href="tel:+420720283499">720&nbsp;283&nbsp;499</a></h2>
+    <p>Telefon vezmeme vždy. Ostatní domluvíme, až budete připraveni.</p>
+  </div>
+  <div class="footer__cols">
+    <div>
+      <h3>Pohřebnictví Hnátek s.r.o.</h3>
+      <p>Dědická ev. č. 38/22<br>682 01 Vyškov</p>
+    </div>
+    <div>
+      <h3>Při úmrtí</h3>
+      <a href="#postup">Postup</a><br><a href="#otazky">Otázky</a>
+    </div>
+    <div>
+      <h3>Služby</h3>
+      <a href="#sluzby">Pohřby</a><br><a href="#kvetiny">Květiny</a><br><a href="#rakve">Rakve</a>
+    </div>
+    <div>
+      <h3>Kontakt</h3>
+      <a href="tel:+420517352020">517 352 020</a><br><a href="mailto:pohrebnictvi@vyskov.cz">pohrebnictvi@vyskov.cz</a>
+    </div>
+  </div>
+  <div class="footer__legal">
+    <span>© 2026 Pohřebnictví Hnátek s.r.o. · IČ 088 62 711 · DIČ CZ08862711</span>
+    <span>Rakve: katalog Moser Legno s.r.o.</span>
+  </div>
+</footer>
+
+<a class="callbar" href="tel:+420720283499">Zavolat nonstop · 720 283 499</a>
+
+<script>
+  const nav = document.getElementById('nav');
+  new IntersectionObserver(([e]) => nav.classList.toggle('is-solid', !e.isIntersecting), { rootMargin: '-80px 0px 0px 0px' }).observe(document.querySelector('.hero'));
+  const btn = nav.querySelector('.menu-btn');
+  const toggle = (open) => { nav.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', open); btn.textContent = open ? 'Zavřít' : 'Menu'; document.body.style.overflow = open ? 'hidden' : ''; };
+  btn.addEventListener('click', () => toggle(!nav.classList.contains('is-open')));
+  nav.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', () => toggle(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') toggle(false); });
+  const links = [...nav.querySelectorAll('#menu a')];
+  const spy = () => {
+    const y = innerHeight * 0.35; let cur = null;
+    links.forEach(l => { const sec = document.querySelector(l.hash); if (sec && sec.getBoundingClientRect().top <= y && sec.getBoundingClientRect().bottom > y) cur = l; });
+    links.forEach(l => { l.classList.toggle('is-active', l === cur); l.toggleAttribute('aria-current', l === cur); });
+  };
+  addEventListener('scroll', spy, { passive: true }); addEventListener('resize', spy); spy();
+  document.getElementById('showAll').addEventListener('click', e => { document.getElementById('coffins').classList.add('is-all'); e.currentTarget.parentElement.remove(); });
+</script>
+</body>
+</html>
